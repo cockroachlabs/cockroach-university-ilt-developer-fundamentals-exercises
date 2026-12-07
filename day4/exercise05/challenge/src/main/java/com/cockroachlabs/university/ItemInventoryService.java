@@ -21,7 +21,7 @@ class ItemInventoryService {
 
     void updateItemInventory(UUID itemId, int quantity) throws InterruptedException {
 
-        // TODO: Introduce a max constant of 3 and a retry counter
+        // TODO: Introduce a max constant of 5 and a retry counter
 
         // TODO: Instead of looping unconditionally, only retry if you haven't exceeded the max
         while (true) {
@@ -41,8 +41,9 @@ class ItemInventoryService {
                      */
                     log.error("ENCOUNTERED " + psqlException);
 
-                    // TODO: Calculate an exponential delay of 2^attempt * 100L milliseconds
-                    // TODO: and then Thead.sleep() that long.
+                    // TODO: Calculate an exponential delay: start at 50 ms, double it on each attempt,
+                    // TODO: and cap it at 2 s (2_000L milliseconds).
+                    // TODO: Then Thread.sleep() for a random time between half that delay and all of it (jitter).
 
                 } else {
                     throw exception;
